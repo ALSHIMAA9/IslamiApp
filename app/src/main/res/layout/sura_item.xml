@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+
+    android:padding="16dp">
+    <TextView
+        android:id="@+id/suraNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+       tools:text="1"
+        android:gravity="center"
+        style="@style/bodyCardHadeth"
+        android:textColor="@color/white"
+        android:background="@drawable/bgsuranumber"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+    <TextView
+        android:id="@+id/suraEn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="Al-Fatiha"
+        style="@style/bodyHadeth"
+       android:layout_marginStart="4dp"
+        android:textColor="@color/white"
+      app:layout_constraintTop_toTopOf="@id/suraNumber"
+        app:layout_constraintStart_toEndOf="@id/suraNumber"
+        />
+    <TextView
+        android:id="@+id/numberVerses"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="7 Verses  "
+        style="@style/titleSmol"
+        android:textColor="@color/white"
+     app:layout_constraintStart_toStartOf="@id/suraEn"
+        app:layout_constraintBottom_toBottomOf="@id/suraNumber"
+
+        />
+    <TextView
+        android:id="@+id/suraAn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="الفاتحه"
+        style="@style/bodyHadeth"
+        android:layout_marginStart="4dp"
+        android:textColor="@color/white"
+       app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/suraEn"
+        app:layout_constraintBottom_toBottomOf="@id/numberVerses"
+        />
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_margin="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent=".8"
+        app:layout_constraintTop_toBottomOf="@id/numberVerses"
+        android:background="@color/white"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
