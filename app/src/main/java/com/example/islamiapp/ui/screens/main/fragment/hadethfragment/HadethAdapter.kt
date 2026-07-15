@@ -22,7 +22,7 @@ class HadethAdapter(var arrayHadeth: MutableList<HadethModel>,var onclick:(Hadet
         position: Int
     ) {
         var arrayHadeth=arrayHadeth[position]
-        holder.nameA.text=arrayHadeth.nameAn
+        holder.titleHadeth.text=arrayHadeth.nameAn
         holder.contanthadeth.text=arrayHadeth.contantfile
         holder.itemView.setOnClickListener {
             onclick(arrayHadeth)
@@ -37,7 +37,7 @@ class HadethAdapter(var arrayHadeth: MutableList<HadethModel>,var onclick:(Hadet
     class HadethViewHolder(view: View): RecyclerView.ViewHolder(view)
     {
 
-        var nameA=view.findViewById<TextView>(R.id.hadethAr)
-        var contanthadeth=view.findViewById<TextView>(R.id.contantHadeth)
+        var titleHadeth=view.findViewById<TextView>(R.id.hadethName)
+        var contanthadeth=view.findViewById<TextView>(R.id.hadethContent)
     }
 }

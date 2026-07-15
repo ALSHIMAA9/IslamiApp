@@ -6,66 +6,68 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.screens.main.fragment.sephafragment.SephaFragment"
     android:background="@drawable/background_sepha"
-    android:padding="16dp">
+    >
+
     <ImageView
-        android:id="@+id/logo"
+        android:id="@+id/logoSepha"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent"
         android:src="@drawable/logo"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/body_sepha"
-        android:layout_gravity="center"
-        app:layout_constraintTop_toBottomOf="@id/logo"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:id="@+id/body_sepha"
 
-        app:layout_constraintStart_toStartOf="parent"
-      />
     <ImageView
+        android:id="@+id/mask"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@drawable/head_sepha"
-        android:layout_gravity="center"
+        app:layout_constraintBottom_toTopOf="@+id/mask_body"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        android:id="@+id/head_spha"
-        app:layout_constraintTop_toBottomOf="@id/logo"
-       app:layout_constraintBottom_toTopOf="@id/body_sepha"/>
-    <TextView
-        android:id="@+id/Alzaker"
+        app:layout_constraintTop_toBottomOf="@+id/logoSepha"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <ImageView
+        android:id="@+id/mask_body"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="@id/body_sepha"
-        app:layout_constraintBottom_toBottomOf="@id/body_sepha"
-        android:text="سبحان الله"
-        app:layout_constraintEnd_toEndOf="@id/body_sepha"
-        app:layout_constraintStart_toStartOf="@id/body_sepha"
-        style="@style/title_sepha"
+        android:src="@drawable/body_sepha"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mask" />
 
-        />
     <TextView
-        android:id="@+id/number_Alzaker"
+        android:id="@+id/alziker"
         android:layout_width="wrap_content"
         android:layout_height="0dp"
-
-       app:layout_constraintTop_toBottomOf="@id/Alzaker"
-        app:layout_constraintBottom_toBottomOf="@id/body_sepha"
-        android:text="33"
-       app:layout_constraintStart_toStartOf="@id/body_sepha"
-        app:layout_constraintEnd_toEndOf="@id/body_sepha"
-        style="@style/title_sepha"
-        />
-
-
-
-
-
-
-
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="36dp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/mask_body"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/mask_body"
+        tools:text="سبحان الله" />
+    <TextView
+        android:id="@+id/numberOfAlziker"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="36dp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/mask_body"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintVertical_bias=".7"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/mask_body"
+        tools:text="36" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

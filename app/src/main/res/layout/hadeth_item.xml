@@ -1,76 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<com.google.android.material.carousel.MaskableFrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/carousel_item_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.google.android.material.card.MaterialCardView
+    android:layout_marginStart="4dp"
+    android:layout_marginEnd="4dp"
+    android:foreground="?attr/selectableItemBackground"
+    app:shapeAppearance="?attr/shapeAppearanceCornerExtraLarge">
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:backgroundTint="@color/gold"
-        app:cardCornerRadius="20dp"
-        android:layout_margin="16dp"
-        android:layout_marginHorizontal="10dp"
-        app:strokeColor="@android:color/transparent"
+        app:cardBackgroundColor="@color/gold"
+
         >
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="8dp"
             android:background="@drawable/hadithcardbackground"
+
+
             >
+
             <ImageView
-                android:id="@+id/left_mask"
+                android:id="@+id/leftMask"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/left_mask"
-                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
                 app:tint="@color/black"/>
+
             <ImageView
-                android:id="@+id/right_mask"
+                android:id="@+id/rightMask"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/right_mask"
-                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/black"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:tint="@color/black"/>
+                app:layout_constraintTop_toTopOf="parent" />
             <TextView
-                android:id="@+id/hadethAr"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:layout_constraintStart_toEndOf="@id/left_mask"
-                app:layout_constraintEnd_toStartOf="@id/right_mask"
-                app:layout_constraintTop_toTopOf="@id/right_mask"
-                app:layout_constraintBottom_toBottomOf="@id/right_mask"
-                style="@style/titleHadeth2"
-                android:text="الحد يث الأول"/>
-
-            <TextView
-                android:id="@+id/contantHadeth"
-                style="@style/bodyHadeth2"
-                android:layout_width="match_parent"
+                android:id="@+id/hadethName"
+                android:layout_width="0dp"
                 android:layout_height="0dp"
-                android:text=" عن أمـيـر المؤمنـين أبي حـفص عمر بن الخطاب رضي الله عنه ، قال : سمعت رسول الله صلى الله عـليه وسلم يـقـول : ( إنـما الأعـمـال بالنيات وإنـمـا لكـل امـرئ ما نـوى . فمن كـانت هجرته إلى الله ورسولـه فهجرتـه إلى الله ورسـوله ومن كانت هجرته لـدنيا يصـيبها أو امرأة ينكحها فهجرته إلى ما هاجر إليه ).
-رواه إمام المحد ثين أبـو عـبـد الله محمد بن إسماعـيل بن ابراهـيـم بن المغـيره بن بـرد زبه البخاري الجعـفي،[رقم:1] وابـو الحسـيـن مسلم بن الحجاج بن مـسلم القـشـيري الـنيسـابـوري [رقم :1907] رضي الله عنهما في صحيحيهما اللذين هما أصح الكتب المصنفه.
-"
-                app:layout_constraintBottom_toTopOf="@id/mosque_logo"
-                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintStart_toEndOf="@id/leftMask"
+                app:layout_constraintEnd_toStartOf="@id/rightMask"
+                app:layout_constraintTop_toTopOf="@id/rightMask"
+                app:layout_constraintBottom_toBottomOf="@id/rightMask"
+                tools:text="الحد يث الأول"
+                android:gravity="center"
+                android:textSize="24sp"
+                android:textColor="@color/black"
+                android:textStyle="bold"/>
 
-                app:layout_constraintEnd_toEndOf="parent"
-                android:gravity="center|top"
-                app:layout_constraintTop_toBottomOf="@id/right_mask" />
+
+
+                <TextView
+
+                    android:id="@+id/hadethContent"
+                    android:layout_width="match_parent"
+                    app:layout_constraintTop_toBottomOf="@id/rightMask"
+                    app:layout_constraintBottom_toTopOf="@id/mosqu"
+                    android:layout_height="0dp"
+                    android:gravity="center|top"
+                    android:textColor="@color/black"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text=" عن أمـيـر المؤمنـين أبي حـفص عمر بن الخطاب رضي الله عنه ، قال : سمعت رسول الله صلى الله عـليه وسلم يـقـول : ( إنـما الأعـمـال بالنيات وإنـمـا لكـل امـرئ ما نـوى . فمن كـانت هجرته إلى الله ورسولـه فهجرتـه إلى الله ورسـوله ومن كانت هجرته لـدنيا يصـيبها أو امرأة ينكحها فهجرته إلى ما هاجر إليه ).
+رواه إمام المحد ثين أبـو عـبـد الله محمد بن إسماعـيل بن ابراهـيـم بن المغـيره بن بـرد زبه البخاري الجعـفي،[رقم:1] وابـو الحسـيـن مسلم بن الحجاج بن مـسلم القـشـيري الـنيسـابـوري [رقم :1907] رضي الله عنهما في صحيحيهما اللذين هما أصح الكتب المصنفه.
+" />
 
             <ImageView
-                android:id="@+id/mosque_logo"
+                android:id="@+id/mosqu"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
                 android:src="@drawable/mosque_logo"
                 app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/>
+                app:tint="@color/black" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </com.google.android.material.card.MaterialCardView>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+</com.google.android.material.carousel.MaskableFrameLayout>

@@ -11,13 +11,12 @@ import com.example.islamiapp.R
 
 
 class SephaFragment : Fragment() {
-
-
-    lateinit var Alzker: TextView
-    lateinit var numberAlzker: TextView
-
-    lateinit var bodysepha: ImageView
-    var count=33
+    lateinit var alzeker: TextView
+    lateinit var NUmberOfAlzakr: TextView
+    lateinit var body_sepha: ImageView
+    var Counter=33
+    var AzkarList=listOf("الحمد لله","سبحان الله","الله اكبر","لا اله الا الله")
+    var indexOfAlzekr: Int=0
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -28,73 +27,28 @@ class SephaFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        initView(view)
-        initlistner()
+        alzeker=view.findViewById(R.id.alziker)
+        NUmberOfAlzakr=view.findViewById(R.id.numberOfAlziker)
+        Counter
+        body_sepha=view.findViewById(R.id.mask_body)
+        NUmberOfAlzakr.text=Counter.toString()
+        alzeker.text=AzkarList[indexOfAlzekr]
+        body_sepha.setOnClickListener {
+            body_sepha.animate().rotationBy(33f).start()
+            Counter--
+            NUmberOfAlzakr.text=Counter.toString()
+            alzeker.text=AzkarList[indexOfAlzekr]
 
-    }
-
-    private fun initlistner() {
-        Alzker.setOnClickListener {
-            count--
-            numberAlzker.text=count.toString()
-            if(count==0&&Alzker.text.equals("سبحان الله"))
+            if(Counter==0)
             {
-                numberAlzker.text=count.toString()
-                Alzker.text="الحمد الله"
-                count=33
-                numberAlzker.text=count.toString()
+                indexOfAlzekr++;
+                Counter=34
             }
-            if(count==0&&Alzker.text.equals("الحمد الله"))
+            if(indexOfAlzekr==4)
             {
-                numberAlzker.text=count.toString()
-                Alzker.text="الله اكبر"
-                count=33
-                numberAlzker.text=count.toString()
+                indexOfAlzekr=0
             }
-            if(count==0&&Alzker.text.equals("الله اكبر"))
-            {
-                numberAlzker.text=count.toString()
-                Alzker.text="سبحان الله"
-                count=33
-                numberAlzker.text=count.toString()
-            }
-            bodysepha.animate().rotationBy(10F).setDuration(1000).start()
         }
-        numberAlzker.setOnClickListener {
-            count--
-            numberAlzker.text=count.toString()
-            if(count==0&&Alzker.text.equals("سبحان الله"))
-            {
-                numberAlzker.text=count.toString()
-                Alzker.text="الحمد الله"
-                count=33
-                numberAlzker.text=count.toString()
-            }
-            if(count==0&&Alzker.text.equals("الحمد الله"))
-            {
-                numberAlzker.text=count.toString()
-                Alzker.text="الله اكبر"
-                count=33
-                numberAlzker.text=count.toString()
-            }
-            if(count==0&&Alzker.text.equals("الله اكبر"))
-            {
-                numberAlzker.text=count.toString()
-                Alzker.text="سبحان الله"
-                count=33
-                numberAlzker.text=count.toString()
-            }
-            bodysepha.animate().rotationBy(10F).setDuration(1000).start()
-        }
-
     }
-
-    private fun initView(view: View) {
-       Alzker=view.findViewById(R.id.Alzaker)
-        numberAlzker=view.findViewById(R.id.number_Alzaker)
-        bodysepha=view.findViewById(R.id.body_sepha)
-    }
-
 
 }
-

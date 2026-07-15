@@ -11,6 +11,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.islamiapp.R
 import com.example.islamiapp.ui.Model.HadethModel
 import com.example.islamiapp.ui.screens.ContantHadeth.HadethContantActivity
+import com.google.android.material.carousel.CarouselLayoutManager
+import com.google.android.material.carousel.CarouselSnapHelper
+import com.google.android.material.carousel.MultiBrowseCarouselStrategy
 
 class HadethFragment : Fragment() {
 
@@ -23,7 +26,7 @@ lateinit var hadethAdapter: HadethAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        readcontantHadeth()
+
 
     }
     override fun onCreateView(
@@ -36,39 +39,46 @@ lateinit var hadethAdapter: HadethAdapter
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        contantRecycleView=view.findViewById(R.id.contantRecycleView)
-        hadethAdapter= HadethAdapter(arrayHadeth){
-            var intent= Intent(activity, HadethContantActivity::class.java)
+        var recyclerView = view.findViewById<RecyclerView>(R.id.carousel_recycler_view)
+        recyclerView.layoutManager = CarouselLayoutManager(MultiBrowseCarouselStrategy())
+        val snapHelper = CarouselSnapHelper()
+        snapHelper.attachToRecyclerView(recyclerView)
+        recyclerView.adapter= HadethAdapter(arrayHadeth)
+        {
+                it->
+            var intent=Intent(activity,HadethContantActivity::class.java)
             intent.putExtra(SEND_DADA,it)
             startActivity(intent)
+
         }
-        contantRecycleView.adapter=hadethAdapter
+        readContentHadeth()
     }
 
-    private fun readcontantHadeth() {
-        var title=""
-        var contant=""
-       var filename="hadeeth.txt"
-        var inputStream=activity?.assets?.open("${filename}")
-        inputStream?.reader()?.forEachLine {
-            line->
-            if(title.isEmpty())
+    private fun readContentHadeth() {
+        var hadethname=""
+        var hadethcontent=""
+        var fileName="hadeeth.txt"
+        var String=activity?.assets?.open(fileName)?.reader()?.forEachLine {
+                line->
+            if(hadethname.isEmpty())
             {
-                title=line
+                hadethname=line;
             }
             else{
+                if(!line.equals("#"))
+                {
+                    hadethcontent+="\n$line "
+                }
                 if(line.equals("#"))
                 {
-                    arrayHadeth.add(HadethModel(title,contant))
-                    title=""
-                    contant=""
-                    return@forEachLine
+                    arrayHadeth.add(HadethModel( hadethname,hadethcontent))
+                    hadethname=""
+                    hadethcontent=""
                 }
-                contant+=line
             }
+            Log.e( "readContentHadeth: ",hadethname+"---"+hadethcontent)
 
         }
-        println(arrayHadeth)
 
     }
 

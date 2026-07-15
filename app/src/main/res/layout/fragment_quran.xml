@@ -6,7 +6,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.screens.main.fragment.quranfragment.QuranFragment"
     android:background="@drawable/background_quran"
-    android:padding="16dp">
+   android:padding="4dp">
 
 <ImageView
     android:id="@+id/logo"
